@@ -1,27 +1,19 @@
-def merge_files(file_list, output_filename="combined.txt"):
-    try:
-        with open(output_filename, 'w', encoding='utf-8') as outfile:
-            for i, filename in enumerate(file_list):
-                try:
-                    with open(filename, 'r', encoding='utf-8') as infile:
-                        content = infile.read()
-                        outfile.write(content)
+try:
+    files = ['file1.txt', 'file2.txt', 'file3.txt']
 
-                        if i < len(file_list) - 1:
-                            outfile.write("\n---===---\n")
+    with open('combined.txt', 'w', encoding='utf-8') as combo:
 
-                    print(f"Файл '{filename}' успешно добавлен.")
+        for fname in files:
+            with open(fname, 'r', encoding='utf-8') as f:
+                cont = f.read()
 
-                except FileNotFoundError:
-                    print(f"Предупреждение: Файл '{filename}' не найден. Пропускаем.")
-                    if i < len(file_list) - 1:
-                        outfile.write(f"\n---=== Файл {filename} отсутствует ===---\n")
+            combo.write(f"=== Содержание {fname} ===\n")
+            combo.write(cont if cont else "файл пустой\n")
+            combo.write("\n\n")
 
-        print(f"\nВсе доступные файлы объединены в '{output_filename}'.")
+    print("результат сохранён в файле combined.txt")
 
-    except Exception as e:
-        print(f"Произошла ошибка при записи в выходной файл: {e}")
-
-if __name__ == "__main__":
-    files_to_merge = ["file1.txt", "file2.txt", "file3.txt"]
-    merge_files(files_to_merge)
+except FileNotFoundError as e:
+    print(f"файла {e.filename} нету")
+except Exception as e:
+    print(f"ошбка {e}")
